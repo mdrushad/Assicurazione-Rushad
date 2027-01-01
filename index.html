@@ -12,7 +12,6 @@
       --bg: #f3f6fb;
       --surface: #ffffff;
       --navy: #0f172a;
-      --navy-2: #1e3a8a;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
@@ -150,7 +149,10 @@
     }
 
     .btn {
+      display: block;
       width: 100%;
+      text-align: center;
+      text-decoration: none;
       border: none;
       border-radius: 13px;
       padding: 13px 16px;
@@ -168,76 +170,6 @@
 
     .btn-green:hover {
       background: var(--green-dark);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 460px;
-      background: #fff;
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
-    }
-
-    .modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .modal-title {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .close-btn {
-      border: none;
-      background: #f1f5f9;
-      color: var(--navy);
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-family: inherit;
-      font-size: 0.96rem;
     }
 
     footer {
@@ -259,9 +191,9 @@
     </header>
 
     <section class="hero">
-      <div class="badge">দ্রুত, সহজ ও গোপনীয় আবেদন</div>
+      <div class="badge">দ্রুত, সহজ ও গোপনীয় যোগাযোগ</div>
       <h1>Assicurazione এবং আপনার পাশে থাকার বিশ্বস্ত মাধ্যম</h1>
-      <p>কোনো লগইন বা ঝামেলা ছাড়াই নিচের ৪টি ধাপ থেকে আপনার প্রয়োজনীয় সার্ভিসটি বেছে নিন।</p>
+      <p>কোনো ফর্ম বা লগইন ছাড়াই নিচের ৪টি সার্ভিস থেকে যেকোনো বাটনে চাপ দিয়ে সরাসরি WhatsApp-এ মেসেজ পাঠান।</p>
       <a class="hero-btn" href="#services">সার্ভিসগুলো দেখুন ↓</a>
     </section>
 
@@ -272,28 +204,28 @@
         <span class="pill">কভারেজ: 5000 ইউরো | বার্ষিক ফি: 1000 ইউরো</span>
         <h2>1. Assicurazione</h2>
         <p>ইতালিতে আপনার স্ত্রী আসার পর যদি এক বছরের মধ্যে অন্য কারো সাথে চলে যায়, তাহলে আপনি 5000 ইউরো Assicurazione পাবেন। এই সুবিধার জন্য আপনাকে এক বছরের জন্য 1000 ইউরো পে করতে হবে।</p>
-        <button class="btn" type="button" onclick="openForm('1. Assicurazione (5000 ইউরো কভারেজ / 1000 ইউরো ফি)')">Assicurazione-এর জন্য আবেদন করুন</button>
+        <a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/393335458372?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%201.%20Assicurazione%20(5000%20%E0%A6%87%E0%A6%89%E0%A6%B0%E0%A7%8B%20%E0%A6%95%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%9C%20%2F%201000%20%E0%A6%87%E0%A6%89%E0%A6%B0%E0%A7%8B%20%E0%A6%AB%E0%A6%BF)%20%E0%A6%8F%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A7%8B%E0%A6%97%20%E0%A6%95%E0%A6%B0%E0%A6%9B%E0%A6%BF%E0%A5%A4">Assicurazione-এর জন্য WhatsApp করুন</a>
       </article>
 
       <article class="card">
         <span class="pill">সম্পূর্ণ ফ্রি অ্যাপয়েন্টমেন্ট</span>
         <h2>2. ডিপ্রেশন ও চিন্তামুক্তি</h2>
         <p>আপনি কি দুশ্চিন্তায় ভুগছেন বা ডিপ্রেশনে আছেন? তাহলে আজই যোগাযোগ করুন। আমার সাথে দেখা করতে বা অ্যাপয়েন্টমেন্ট নিতে আপনার কোনো টাকা লাগবে না।</p>
-        <button class="btn" type="button" onclick="openForm('2. ডিপ্রেশন ও চিন্তামুক্তি (ফ্রি অ্যাপয়েন্টমেন্ট)')">ফ্রি অ্যাপয়েন্টমেন্ট নিন</button>
+        <a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/393335458372?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%202.%20%E0%A6%A1%E0%A6%BF%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%93%20%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%8F%E0%A6%B0%20%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A7%9F%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4">WhatsApp-এ ফ্রি অ্যাপয়েন্টমেন্ট নিন</a>
       </article>
 
       <article class="card">
         <span class="pill">সহজ ও আন্তরিক পরামর্শ</span>
         <h2>3. মন ভালো করার উপায়</h2>
         <p>আপনার মন কি অনেক খারাপ? মন ভালো করতে চান? তাহলে আজই যোগাযোগ করুন এবং আমার সাথে দেখা করার জন্য অ্যাপয়েন্টমেন্ট নিন।</p>
-        <button class="btn btn-green" type="button" onclick="openForm('3. মন ভালো করার উপায়')">আমার সাথে দেখা করে আপনি আপনার মন ভালো করুন</button>
+        <a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="https://wa.me/393335458372?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%203.%20%E0%A6%AE%E0%A6%A8%20%E0%A6%AD%E0%A6%BE%E0%A6%B2%E0%A6%8传导%20%E0%A6%95%E0%A6%B0%E0%A6%BE%E0%A6%B0%20%E0%A6%89%E0%A6%AA%E0%A6%BE%E0%A6%AF%20%E0%A6%8F%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A6%BE%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4">WhatsApp-এ কথা বলুন ও মন ভালো করুন</a>
       </article>
 
       <article class="card">
         <span class="pill">মতামত জানান</span>
         <h2>4. আপনার মতামত</h2>
         <p>আমাদের সার্ভিস বা যেকোনো বিষয়ে আপনার মূল্যবান মতামত আমাদের জানান।</p>
-        <button class="btn" type="button" onclick="openForm('4. আপনার মতামত')">মতামত প্রকাশ করুন</button>
+        <a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/393335458372?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%204.%20%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AE%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A6%A4%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4">WhatsApp-এ মতামত পাঠান</a>
       </article>
     </div>
 
@@ -301,77 +233,5 @@
       © 2026 Assicurazione and Mental Support With Rushad. All rights reserved.
     </footer>
   </div>
-
-  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-top">
-        <div class="modal-title" id="modalTitle">আবেদন ফর্ম</div>
-        <button class="close-btn" type="button" onclick="closeForm()" aria-label="বন্ধ করুন">✕</button>
-      </div>
-      <form id="leadForm" onsubmit="submitToWhatsApp(event)">
-        <div class="field">
-          <label for="nameInput">নাম</label>
-          <input id="nameInput" type="text" required placeholder="আপনার পূর্ণ নাম" />
-        </div>
-        <div class="field">
-          <label for="introInput">পরিচয় / শহর</label>
-          <input id="introInput" type="text" required placeholder="যেমন: মিলান, ইতালি" />
-        </div>
-        <div class="field">
-          <label for="emailInput">ইমেইল অ্যাড্রেস (ঐচ্ছিক)</label>
-          <input id="emailInput" type="email" placeholder="example@mail.com" />
-        </div>
-        <div class="field">
-          <label for="phoneInput">মোবাইল নাম্বার</label>
-          <input id="phoneInput" type="tel" required placeholder="+39..." />
-        </div>
-        <div class="field">
-          <label for="noteInput">বিস্তারিত / মতামত (ঐচ্ছিক)</label>
-          <textarea id="noteInput" rows="3" placeholder="সংক্ষেপে লিখুন..."></textarea>
-        </div>
-        <button class="btn" type="submit">পাঠিয়ে দিন</button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const WA_NUMBER = '393335458372';
-    let selectedService = '';
-
-    function openForm(serviceName) {
-      selectedService = serviceName;
-      document.getElementById('modalTitle').textContent = serviceName;
-      document.getElementById('modalBackdrop').classList.add('open');
-      document.getElementById('modalBackdrop').setAttribute('aria-hidden', 'false');
-    }
-
-    function closeForm() {
-      document.getElementById('modalBackdrop').classList.remove('open');
-      document.getElementById('modalBackdrop').setAttribute('aria-hidden', 'true');
-    }
-
-    function submitToWhatsApp(event) {
-      event.preventDefault();
-      const name = document.getElementById('nameInput').value.trim();
-      const intro = document.getElementById('introInput').value.trim();
-      const email = document.getElementById('emailInput').value.trim() || 'দেওয়া হয়নি';
-      const phone = document.getElementById('phoneInput').value.trim();
-      const note = document.getElementById('noteInput').value.trim() || 'নেই';
-
-      const parts = [
-        `ধাপ: ${selectedService}`,
-        `নাম: ${name}`,
-        `পরিচয়: ${intro}`,
-        `ইমেইল: ${email}`,
-        `মোবাইল: ${phone}`,
-        `বার্তা: ${note}`
-      ];
-
-      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(parts.join('\n'))}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-      closeForm();
-      event.target.reset();
-    }
-  </script>
 </body>
 </html>
