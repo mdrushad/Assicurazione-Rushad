@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -279,4 +279,99 @@
         <span class="pill">সম্পূর্ণ ফ্রি অ্যাপয়েন্টমেন্ট</span>
         <h2>2. ডিপ্রেশন ও চিন্তামুক্তি</h2>
         <p>আপনি কি দুশ্চিন্তায় ভুগছেন বা ডিপ্রেশনে আছেন? তাহলে আজই যোগাযোগ করুন। আমার সাথে দেখা করতে বা অ্যাপয়েন্টমেন্ট নিতে আপনার কোনো টাকা লাগবে না।</p>
-        <button class="btn" type="button" onclick="openForm('2.
+        <button class="btn" type="button" onclick="openForm('2. ডিপ্রেশন ও চিন্তামুক্তি (ফ্রি অ্যাপয়েন্টমেন্ট)')">ফ্রি অ্যাপয়েন্টমেন্ট নিন</button>
+      </article>
+
+      <article class="card">
+        <span class="pill">সহজ ও আন্তরিক পরামর্শ</span>
+        <h2>3. মন ভালো করার উপায়</h2>
+        <p>আপনার মন কি অনেক খারাপ? মন ভালো করতে চান? তাহলে আজই যোগাযোগ করুন এবং আমার সাথে দেখা করার জন্য অ্যাপয়েন্টমেন্ট নিন।</p>
+        <button class="btn btn-green" type="button" onclick="openForm('3. মন ভালো করার উপায়')">আমার সাথে দেখা করে আপনি আপনার মন ভালো করুন</button>
+      </article>
+
+      <article class="card">
+        <span class="pill">মতামত জানান</span>
+        <h2>4. আপনার মতামত</h2>
+        <p>আমাদের সার্ভিস বা যেকোনো বিষয়ে আপনার মূল্যবান মতামত আমাদের জানান।</p>
+        <button class="btn" type="button" onclick="openForm('4. আপনার মতামত')">মতামত প্রকাশ করুন</button>
+      </article>
+    </div>
+
+    <footer>
+      © 2026 Assicurazione and Mental Support With Rushad. All rights reserved.
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <div class="modal-title" id="modalTitle">আবেদন ফর্ম</div>
+        <button class="close-btn" type="button" onclick="closeForm()" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <form id="leadForm" onsubmit="submitToWhatsApp(event)">
+        <div class="field">
+          <label for="nameInput">নাম</label>
+          <input id="nameInput" type="text" required placeholder="আপনার পূর্ণ নাম" />
+        </div>
+        <div class="field">
+          <label for="introInput">পরিচয় / শহর</label>
+          <input id="introInput" type="text" required placeholder="যেমন: মিলান, ইতালি" />
+        </div>
+        <div class="field">
+          <label for="emailInput">ইমেইল অ্যাড্রেস (ঐচ্ছিক)</label>
+          <input id="emailInput" type="email" placeholder="example@mail.com" />
+        </div>
+        <div class="field">
+          <label for="phoneInput">মোবাইল নাম্বার</label>
+          <input id="phoneInput" type="tel" required placeholder="+39..." />
+        </div>
+        <div class="field">
+          <label for="noteInput">বিস্তারিত / মতামত (ঐচ্ছিক)</label>
+          <textarea id="noteInput" rows="3" placeholder="সংক্ষেপে লিখুন..."></textarea>
+        </div>
+        <button class="btn" type="submit">পাঠিয়ে দিন</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = '393335458372';
+    let selectedService = '';
+
+    function openForm(serviceName) {
+      selectedService = serviceName;
+      document.getElementById('modalTitle').textContent = serviceName;
+      document.getElementById('modalBackdrop').classList.add('open');
+      document.getElementById('modalBackdrop').setAttribute('aria-hidden', 'false');
+    }
+
+    function closeForm() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      document.getElementById('modalBackdrop').setAttribute('aria-hidden', 'true');
+    }
+
+    function submitToWhatsApp(event) {
+      event.preventDefault();
+      const name = document.getElementById('nameInput').value.trim();
+      const intro = document.getElementById('introInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim() || 'দেওয়া হয়নি';
+      const phone = document.getElementById('phoneInput').value.trim();
+      const note = document.getElementById('noteInput').value.trim() || 'নেই';
+
+      const parts = [
+        `ধাপ: ${selectedService}`,
+        `নাম: ${name}`,
+        `পরিচয়: ${intro}`,
+        `ইমেইল: ${email}`,
+        `মোবাইল: ${phone}`,
+        `বার্তা: ${note}`
+      ];
+
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(parts.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      closeForm();
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
