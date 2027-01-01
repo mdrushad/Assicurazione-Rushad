@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assicurazione and Mental Support With Rushad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --navy-2: #1e3a8a;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --accent-bg: #eff6ff;
+      --accent-text: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-size: clamp(1.05rem, 4.2vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .hero {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 14px 30px rgba(29, 78, 216, 0.2);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 5.5vw, 2rem);
+      line-height: 1.3;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: #fff;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+    }
+
+    .section-heading {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .cards {
+      margin-top: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background: var(--green);
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .close-btn {
+      border: none;
+      background: #f1f5f9;
+      color: var(--navy);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 0.96rem;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3L4 6.5V12.2C4 17.3 7.4 21.9 12 23C16.6 21.9 20 17.3 20 12.2V6.5L12 3Z" stroke="#93c5fd" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M9 12.2L11.1 14.3L15.3 10.1" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-title">Assicurazione and Mental Support With Rushad</div>
+    </header>
+
+    <section class="hero">
+      <div class="badge">দ্রুত, সহজ ও গোপনীয় আবেদন</div>
+      <h1>Assicurazione এবং আপনার পাশে থাকার বিশ্বস্ত মাধ্যম</h1>
+      <p>কোনো লগইন বা ঝামেলা ছাড়াই নিচের ৪টি ধাপ থেকে আপনার প্রয়োজনীয় সার্ভিসটি বেছে নিন।</p>
+      <a class="hero-btn" href="#services">সার্ভিসগুলো দেখুন ↓</a>
+    </section>
+
+    <h2 class="section-heading" id="services">আমাদের ৪টি প্রধান সার্ভিস</h2>
+
+    <div class="cards">
+      <article class="card">
+        <span class="pill">কভারেজ: 5000 ইউরো | বার্ষিক ফি: 1000 ইউরো</span>
+        <h2>1. Assicurazione</h2>
+        <p>ইতালিতে আপনার স্ত্রী আসার পর যদি এক বছরের মধ্যে অন্য কারো সাথে চলে যায়, তাহলে আপনি 5000 ইউরো Assicurazione পাবেন। এই সুবিধার জন্য আপনাকে এক বছরের জন্য 1000 ইউরো পে করতে হবে।</p>
+        <button class="btn" type="button" onclick="openForm('1. Assicurazione (5000 ইউরো কভারেজ / 1000 ইউরো ফি)')">Assicurazione-এর জন্য আবেদন করুন</button>
+      </article>
+
+      <article class="card">
+        <span class="pill">সম্পূর্ণ ফ্রি অ্যাপয়েন্টমেন্ট</span>
+        <h2>2. ডিপ্রেশন ও চিন্তামুক্তি</h2>
+        <p>আপনি কি দুশ্চিন্তায় ভুগছেন বা ডিপ্রেশনে আছেন? তাহলে আজই যোগাযোগ করুন। আমার সাথে দেখা করতে বা অ্যাপয়েন্টমেন্ট নিতে আপনার কোনো টাকা লাগবে না।</p>
+        <button class="btn" type="button" onclick="openForm('2.
